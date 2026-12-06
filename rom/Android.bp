@@ -1,0 +1,52 @@
+// BlackHole Launcher as the system launcher and recents provider
+// for LineageOS-based ROMs (LineageOS, crDroid, Evolution X) and GSIs.
+//
+// Copy this folder to vendor/blackhole in your ROM source and add
+// `$(call inherit-product, vendor/blackhole/blackhole.mk)` to your device
+// or product makefile. See README.md.
+
+// The launcher itself, installed as a privileged app.
+android_app_import {
+    name: "BlackHoleLauncher",
+    // Build with: ./gradlew assembleLawnWithQuickstepGithubRelease
+    // and copy the APK here (package name must be app.blackhole).
+    apk: "prebuilt/BlackHoleLauncher.apk",
+
+    // Re-sign with the ROM's platform key so every signature-level
+    // permission the launcher needs is granted.
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+
+    // Replace the launchers that ship with AOSP / LineageOS.
+    overrides: [
+        "Launcher3",
+        "Launcher3QuickStep",
+        "Trebuchet",
+        "TrebuchetQuickStep",
+    ],
+
+    required: [
+        "privapp-permissions-app.blackhole.xml",
+        "BlackHoleRecentsOverlay",
+    ],
+}
+
+// Allowlist for privileged permissions. Must be on the same partition as the app.
+prebuilt_etc {
+    name: "privapp-permissions-app.blackhole.xml",
+    src: "permissions/privapp-permissions-app.blackhole.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+// Tells Android that BlackHole Launcher handles Recents / QuickSwitch.
+runtime_resource_overlay {
+    name: "BlackHoleRecentsOverlay",
+    manifest: "overlay/AndroidManifest.xml",
+    resource_dirs: ["overlay/res"],
+    product_specific: true,
+}

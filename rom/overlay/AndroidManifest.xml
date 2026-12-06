@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.blackhole.overlay.recents">
+
+    <!-- High priority so it wins over the ROM's own Launcher3/Trebuchet overlay. -->
+    <overlay
+        android:targetPackage="android"
+        android:isStatic="true"
+        android:priority="999" />
+
+    <application android:hasCode="false" />
+</manifest>

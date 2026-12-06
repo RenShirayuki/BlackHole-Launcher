@@ -1,4 +1,6 @@
-# Lawnchair 16
+# BlackHole Launcher
+
+BlackHole Launcher is a fork of [Lawnchair](https://github.com/LawnchairLauncher/lawnchair), licensed under GPL-3.0.
 
 [![Build debug APK](https://github.com/LawnchairLauncher/lawnchair/actions/workflows/ci.yml/badge.svg)](https://github.com/LawnchairLauncher/lawnchair/actions/workflows/ci.yml)
 [![Build release APK](https://github.com/LawnchairLauncher/lawnchair/actions/workflows/release_update.yml/badge.svg)](https://github.com/LawnchairLauncher/lawnchair/actions/workflows/release_update.yml)

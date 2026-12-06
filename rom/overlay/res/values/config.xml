@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app that owns Recents and gesture navigation (QuickSwitch).
+         Must match the launcher's package name: app.blackhole is the "github"
+         build flavor. Change it if you ship another flavor. -->
+    <string name="config_recentsComponentName" translatable="false">app.blackhole/com.android.quickstep.RecentsActivity</string>
+</resources>

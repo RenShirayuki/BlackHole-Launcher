@@ -193,7 +193,7 @@ class AboutViewModel(
             Link(
                 iconResId = R.drawable.ic_help,
                 labelResId = R.string.support,
-                url = "https://lawnchair.app/support",
+                url = "https://discord.gg/BhB8gPaVzN",
             ),
             Link(
                 iconResId = R.drawable.ic_github,
@@ -221,7 +221,7 @@ class AboutViewModel(
             Link(
                 iconResId = R.drawable.ic_discord,
                 labelResId = R.string.discord,
-                url = "https://discord.com/invite/3x8qNWxgGZ",
+                url = "https://discord.gg/BhB8gPaVzN",
             ),
             Link(
                 iconResId = R.drawable.ic_x_twitter,

@@ -186,11 +186,6 @@ class AboutViewModel(
 
         private val topLinks = listOf(
             Link(
-                iconResId = R.drawable.ic_new_releases,
-                labelResId = R.string.news,
-                url = "https://t.me/lawnchairci",
-            ),
-            Link(
                 iconResId = R.drawable.ic_help,
                 labelResId = R.string.support,
                 url = "https://discord.gg/BhB8gPaVzN",
@@ -200,33 +195,13 @@ class AboutViewModel(
                 labelResId = R.string.github,
                 url = "https://github.com/RenShirayuki/BlackHole-Launcher",
             ),
-            Link(
-                iconResId = R.drawable.ic_translate,
-                labelResId = R.string.translate,
-                url = "https://lawnchair.crowdin.com/lawnchair",
-            ),
-            Link(
-                iconResId = R.drawable.ic_open_collective,
-                labelResId = R.string.donate,
-                url = "https://opencollective.com/lawnchair",
-            ),
         )
 
         private val bottomLinks = listOf(
             Link(
-                iconResId = R.drawable.ic_telegram,
-                labelResId = R.string.telegram,
-                url = "https://t.me/lccommunity",
-            ),
-            Link(
                 iconResId = R.drawable.ic_discord,
                 labelResId = R.string.discord,
                 url = "https://discord.gg/BhB8gPaVzN",
-            ),
-            Link(
-                iconResId = R.drawable.ic_x_twitter,
-                labelResId = R.string.x_twitter,
-                url = "https://x.com/lawnchairapp",
             ),
         )
 

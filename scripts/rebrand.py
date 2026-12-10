@@ -24,6 +24,7 @@ README.md is our own: if it conflicts during a sync, keep OUR version
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -76,6 +77,17 @@ EXACT_RULES: list[tuple[str, str, str]] = [
      'url = "https://discord.com/invite/3x8qNWxgGZ",', f'url = "{DISCORD_URL}",'),
 ]
 
+# About screen links we don't use: each `Link(...)` entry with one of these
+# URLs is removed from the list.
+ABOUT_VIEW_MODEL = "lawnchair/src/app/lawnchair/ui/preferences/about/AboutViewModel.kt"
+REMOVED_LINK_URLS = [
+    "https://t.me/lawnchairci",                  # News (Telegram)
+    "https://lawnchair.crowdin.com/lawnchair",   # Translate (Lawnchair's Crowdin)
+    "https://opencollective.com/lawnchair",      # Donate (Lawnchair's Open Collective)
+    "https://t.me/lccommunity",                  # Telegram community
+    "https://x.com/lawnchairapp",                # X / Twitter
+]
+
 README_HEADER = (
     f"# {NEW_NAME}\n\n"
     f"{NEW_NAME} is a fork of [Lawnchair](https://github.com/LawnchairLauncher/lawnchair), "
@@ -91,6 +103,14 @@ def write(path: Path, text: str) -> None:
     # newline="" keeps the file's existing line endings untouched
     with path.open("w", encoding="utf-8", newline="") as f:
         f.write(text)
+
+
+def remove_about_links(text: str, urls: list[str]) -> str:
+    for url in urls:
+        # One `Link(` ... `),` block, matched lazily so it never spans two entries
+        pattern = r"\n[ \t]*Link\(\n(?:(?![ \t]*Link\().*\n)*?[ \t]*url = \"" + re.escape(url) + r"\",\n[ \t]*\),"
+        text = re.sub(pattern, "", text)
+    return text
 
 
 def rebrand_strings_file(text: str) -> str:
@@ -135,6 +155,16 @@ def main() -> int:
         elif new not in text:
             problems.append(f"{rel}: could not find {old!r}")
         pending[path] = text
+
+    # 2b. drop About links we don't use
+    about = ROOT / ABOUT_VIEW_MODEL
+    text = pending.get(about, read(about))
+    text = remove_about_links(text, REMOVED_LINK_URLS)
+    for url in REMOVED_LINK_URLS:
+        if url in text:
+            problems.append(f"{ABOUT_VIEW_MODEL}: could not remove link {url}")
+    pending[about] = text
+
     for path, text in pending.items():
         update(path, text)
 

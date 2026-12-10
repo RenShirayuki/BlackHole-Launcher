@@ -30,6 +30,7 @@ OLD_NAME = "Lawnchair"
 NEW_NAME = "BlackHole Launcher"
 REPO_OWNER = "RenShirayuki"
 REPO_NAME = "BlackHole-Launcher"
+DISCORD_URL = "https://discord.gg/BhB8gPaVzN"
 
 STRINGS_DIRS = ["lawnchair/res", "res", "quickstep/res"]
 
@@ -65,6 +66,11 @@ EXACT_RULES: list[tuple[str, str, str]] = [
      f'getRepositoryCommits("{REPO_OWNER}", "{REPO_NAME}"'),
     ("lawnchair/src/app/lawnchair/ui/preferences/about/NightlyBuildsRepository.kt",
      '"Lawnchair-update.apk"', '"BlackHole-Launcher-update.apk"'),
+    # Support and Discord links go to our own Discord server
+    ("lawnchair/src/app/lawnchair/ui/preferences/about/AboutViewModel.kt",
+     'url = "https://lawnchair.app/support",', f'url = "{DISCORD_URL}",'),
+    ("lawnchair/src/app/lawnchair/ui/preferences/about/AboutViewModel.kt",
+     'url = "https://discord.com/invite/3x8qNWxgGZ",', f'url = "{DISCORD_URL}",'),
 ]
 
 README_HEADER = (

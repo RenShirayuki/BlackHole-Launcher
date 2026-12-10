@@ -16,6 +16,9 @@ What it changes:
 
 What it deliberately leaves alone (GPL-3.0 requires keeping credit):
   * copyright headers, LICENSE, and Kotlin package/class names (app.lawnchair.*)
+
+README.md is our own: if it conflicts during a sync, keep OUR version
+(`git checkout --ours README.md`), unlike other files where you take upstream's.
 """
 
 from __future__ import annotations

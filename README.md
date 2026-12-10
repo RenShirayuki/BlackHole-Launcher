@@ -2,12 +2,9 @@
 
 BlackHole Launcher is a fork of [Lawnchair](https://github.com/LawnchairLauncher/lawnchair), licensed under GPL-3.0.
 
-[![Build debug APK](https://github.com/LawnchairLauncher/lawnchair/actions/workflows/ci.yml/badge.svg)](https://github.com/LawnchairLauncher/lawnchair/actions/workflows/ci.yml)
-[![Build release APK](https://github.com/LawnchairLauncher/lawnchair/actions/workflows/release_update.yml/badge.svg)](https://github.com/LawnchairLauncher/lawnchair/actions/workflows/release_update.yml)
-[![Crowdin](https://badges.crowdin.net/e/188ba69d884418987f0b7f1dd55e3a4e/localized.svg)](https://lawnchair.crowdin.com/lawnchair)
-[![OpenCollective](https://img.shields.io/opencollective/all/lawnchair?label=financial%20contributors&logo=open-collective)](https://opencollective.com/lawnchair)
-[![Discord](https://img.shields.io/discord/803299970169700402?label=server&logo=discord)](https://discord.gg/3x8qNWxgGZ)
-[![GitHub Downloads](https://img.shields.io/github/downloads/LawnchairLauncher/lawnchair/total.svg?label=GitHub%20Downloads&logo=github)](https://github.com/LawnchairLauncher/lawnchair/releases)
+[![CI](https://github.com/RenShirayuki/BlackHole-Launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/RenShirayuki/BlackHole-Launcher/actions/workflows/ci.yml)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/BhB8gPaVzN)
+[![GitHub Downloads](https://img.shields.io/github/downloads/RenShirayuki/BlackHole-Launcher/total.svg?label=GitHub%20Downloads&logo=github)](https://github.com/RenShirayuki/BlackHole-Launcher/releases)
 
 <picture>
     <!-- Avoid image being clickable with slight workaround -->
@@ -44,47 +41,27 @@ This branch (`16-dev`) is based on Lawnchair 16 and Launcher3 from Android 16. T
   </a>
 </p>
 
-### Development builds
+BlackHole Launcher ships as a single stable build. There are no nightly or pre-release builds.
 
-Want the latest BlackHole Launcher changes before they're released? Try the development builds!
+## Support
 
-These builds offer the latest features and bug fixes at a cost of performance and additional issues. Make backups before installing.
-
-Download: open the latest successful run in [GitHub Actions](https://github.com/RenShirayuki/BlackHole-Launcher/actions/workflows/ci.yml?query=branch%3A16-dev+is%3Asuccess) and grab the APK under **Artifacts** (requires a GitHub login).
-
-## Sponsors
-
-<p align="left">
-  <a href="https://coderabbit.link/lawnchair">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsor-coderabbit-dark.svg" width="300">
-      <img alt="CodeRabbit" src="docs/assets/sponsor-coderabbit-light.svg" width="300">
-    </picture>
-  </a>
-</p>
-
-[CodeRabbit](https://coderabbit.link/lawnchair) is an AI-powered code review platform that integrates directly into pull-request workflows and IDEs, examining code changes in context and suggesting improvements.
-
-## Support Lawnchair
-
-If you love what we do, consider [supporting us on Open Collective](https://opencollective.com/lawnchair)! Your contributions help keep Lawnchair independent and enable us to develop faster.
-
-A huge thank you to our Core Backers ($5+):
-*(These backers directly fund our Project Velocity Fund)*
-
-[![Core Backers](https://opencollective.com/lawnchair/tiers/backer.svg?avatarHeight=64&width=890&button=false)](https://opencollective.com/lawnchair)
-
-[Become a supporter](https://opencollective.com/lawnchair) to help us cover our operational costs, or become a Core Backer to be featured here!
+Need help or found a bug? Join our [Discord server](https://discord.gg/BhB8gPaVzN).
 
 ## Contribute
 
-Visit the [Lawnchair contributing guidelines](CONTRIBUTING.md) for information and tips on contributing to Lawnchair.
+Pull requests are welcome. Open them against the `16-dev` branch.
+
+## Credits
+
+BlackHole Launcher is built on the work of the [Lawnchair team and contributors](https://github.com/LawnchairLauncher/lawnchair). If you enjoy it, consider [supporting Lawnchair on Open Collective](https://opencollective.com/lawnchair) too.
+
+## License
+
+BlackHole Launcher is licensed under the [GNU General Public License v3.0](LICENSE.txt), the same license as Lawnchair. Original copyright notices from Lawnchair and the Android Open Source Project are kept in the source files.
 
 ## Quick links
 
-- [Website](https://lawnchair.app)
-- [Documentation](https://docs.lawnchair.app/)
-- [Discord](https://discord.com/invite/3x8qNWxgGZ)
-- [X (formerly Twitter)](https://x.com/lawnchairapp)
-- [_XDA_ thread](https://xdaforums.com/t/lawnchair-customizable-pixel-launcher.3627137/)
+- [Discord](https://discord.gg/BhB8gPaVzN)
+- [Releases](https://github.com/RenShirayuki/BlackHole-Launcher/releases)
+- [Building BlackHole Launcher into a ROM](rom/README.md)
 

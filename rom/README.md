@@ -1,81 +1,81 @@
-# BlackHole Launcher untuk ROM
+# BlackHole Launcher in a ROM
 
-File di folder ini memasang BlackHole Launcher sebagai **launcher bawaan** dan **pengurus Recents/QuickSwitch** di ROM berbasis LineageOS (LineageOS, crDroid, Evolution X) maupun GSI. Hasilnya: gestur geser dan animasi Recents dipegang langsung oleh BlackHole, menggantikan Trebuchet/Launcher3.
+The files in this folder ship BlackHole Launcher as the **default launcher** and the **Recents/QuickSwitch provider** in LineageOS-based ROMs (LineageOS, crDroid, Evolution X) and GSIs. Gesture navigation and Recents animations are then handled by BlackHole directly, replacing Trebuchet/Launcher3.
 
-## Isi folder
+## What's in this folder
 
-| File | Fungsi |
+| File | Purpose |
 |---|---|
-| `Android.bp` | Modul build: launcher sebagai priv-app, daftar izin, dan overlay Recents |
-| `blackhole.mk` | Satu baris untuk memasukkan semuanya ke ROM |
-| `permissions/privapp-permissions-app.blackhole.xml` | Daftar izin sistem yang dibutuhkan launcher |
-| `overlay/` | Mengisi `config_recentsComponentName` supaya Android memakai BlackHole untuk Recents |
-| `prebuilt/` | Tempat menaruh `BlackHoleLauncher.apk` (tidak ikut di-commit) |
+| `Android.bp` | Build modules: the launcher as a priv-app, its permission allowlist, and the Recents overlay |
+| `blackhole.mk` | One line to add everything to a ROM |
+| `permissions/privapp-permissions-app.blackhole.xml` | System permissions the launcher needs |
+| `overlay/` | Sets `config_recentsComponentName` so Android uses BlackHole for Recents |
+| `prebuilt/` | Where `BlackHoleLauncher.apk` goes (not committed) |
 
-## Cara pakai
+## How to use
 
-### 1. Build APK launcher
+### 1. Build the launcher APK
 
-Pakai varian **Github** dengan Quickstep, karena nama package-nya `app.blackhole`:
+Use the **Github** flavor with Quickstep, whose package name is `app.blackhole`:
 
 ```bash
 ./gradlew assembleLawnWithQuickstepGithubRelease
 ```
 
-Salin APK hasilnya ke `rom/prebuilt/BlackHoleLauncher.apk`. Bisa juga diunduh dari Artifacts di GitHub Actions.
+Copy the resulting APK to `rom/prebuilt/BlackHoleLauncher.apk`. You can also download it from the Artifacts of a GitHub Actions run.
 
-### 2. Salin ke source ROM
+### 2. Copy into your ROM source
 
 ```bash
 cp -r rom/ ~/crdroid/vendor/blackhole
 ```
 
-### 3. Masukkan ke makefile device/produk
+### 3. Add it to your device or product makefile
 
-Di makefile device (misalnya `device/xiaomi/<codename>/lineage_<codename>.mk`) atau makefile GSI, tambahkan:
+In your device makefile (for example `device/xiaomi/<codename>/lineage_<codename>.mk`) or your GSI makefile, add:
 
 ```make
 $(call inherit-product, vendor/blackhole/blackhole.mk)
 ```
 
-### 4. Build ROM seperti biasa
+### 4. Build the ROM as usual
 
 ```bash
 source build/envsetup.sh
-breakfast <codename>     # atau lunch sesuai ROM-mu
+breakfast <codename>     # or lunch, depending on your ROM
 m bacon
 ```
 
-## Cek setelah flash
+## Checks after flashing
 
 ```bash
-# Harus menampilkan app.blackhole/com.android.quickstep.RecentsActivity
+# Should print app.blackhole/com.android.quickstep.RecentsActivity
 adb shell cmd overlay lookup android android:string/config_recentsComponentName
 
-# Pastikan launcher terpasang sebagai priv-app
+# The launcher should be installed as a priv-app
 adb shell pm path app.blackhole
 ```
 
-Di dalam launcher, menu Pengaturan > Quickstep tidak boleh menampilkan peringatan "tidak kompatibel".
+Inside the launcher, Settings > Quickstep should not show an "incompatible" warning.
 
-## Kalau bootloop karena izin
+## Bootloop caused by permissions
 
-LineageOS memakai `ro.control_privapp_permissions=enforce`. Kalau ada izin privileged yang belum terdaftar, HP tidak mau boot. Saat uji coba, ubah ke mode log di makefile:
+LineageOS uses `ro.control_privapp_permissions=enforce`. If a privileged permission is missing from the allowlist, the device won't boot. While testing, switch to log mode in your makefile:
 
 ```make
 PRODUCT_SYSTEM_PROPERTIES += ro.control_privapp_permissions=log
 ```
 
-Lalu cari izin yang kurang:
+Then look for the missing permissions:
 
 ```bash
 adb logcat | grep -i "privapp"
 ```
 
-Tambahkan nama izin yang muncul ke `permissions/privapp-permissions-app.blackhole.xml`. Setelah lengkap, kembalikan ke `enforce`.
+Add each permission it reports to `permissions/privapp-permissions-app.blackhole.xml`. Once the list is complete, switch back to `enforce`.
 
-## Catatan
+## Notes
 
-- `certificate: "platform"` menandatangani ulang APK dengan kunci platform ROM, sehingga izin level signature otomatis didapat. Akibatnya update launcher **harus lewat update ROM**, tidak bisa lewat APK biasa yang ditandatangani kunci lain.
-- Kalau memakai varian lain (`play` = `app.blackhole.play`, `nightly` = `app.blackhole.nightly`), ubah nama package di `overlay/res/values/config.xml` dan `permissions/privapp-permissions-app.blackhole.xml`.
-- File-file ini belum diuji pada build ROM sungguhan. Anggap sebagai titik awal.
+- `certificate: "platform"` re-signs the APK with the ROM's platform key, so signature-level permissions are granted automatically. As a result, launcher updates **must ship as ROM updates**; an APK signed with a different key can't update it.
+- If you ship another flavor (`play` = `app.blackhole.play`, `nightly` = `app.blackhole.nightly`), change the package name in `overlay/res/values/config.xml` and `permissions/privapp-permissions-app.blackhole.xml`.
+- These files haven't been tested in a real ROM build yet. Treat them as a starting point.

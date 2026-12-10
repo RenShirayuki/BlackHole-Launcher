@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings added by BlackHole Launcher. Kept apart from strings.xml so
+  syncing with upstream Lawnchair never overwrites or conflicts with them.
+-->
+<resources>
+    <string name="app_language_label">Language</string>
+</resources>

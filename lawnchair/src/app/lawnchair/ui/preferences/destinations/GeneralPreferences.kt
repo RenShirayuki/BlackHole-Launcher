@@ -16,6 +16,10 @@
 
 package app.lawnchair.ui.preferences.destinations
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -38,6 +42,7 @@ import app.lawnchair.ui.preferences.components.NotificationDotsPreference
 import app.lawnchair.ui.preferences.components.ThemePreference
 import app.lawnchair.ui.preferences.components.colorpreference.ColorContrastWarning
 import app.lawnchair.ui.preferences.components.colorpreference.ColorPreference
+import app.lawnchair.ui.preferences.components.controls.ClickablePreference
 import app.lawnchair.ui.preferences.components.controls.ListPreference
 import app.lawnchair.ui.preferences.components.controls.ListPreferenceEntry
 import app.lawnchair.ui.preferences.components.controls.SwitchPreference
@@ -92,6 +97,24 @@ fun GeneralPreferences(modifier: Modifier = Modifier) {
                 label = stringResource(id = R.string.home_screen_rotation_label),
                 description = stringResource(id = R.string.home_screen_rotation_description),
             )
+            // Per-app language (Android 13+). Opens the system picker, which lists
+            // every language the app is translated into.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                val currentLocale = context.resources.configuration.locales[0]
+                ClickablePreference(
+                    label = stringResource(id = R.string.app_language_label),
+                    subtitle = currentLocale.getDisplayName(currentLocale)
+                        .replaceFirstChar { it.titlecase(currentLocale) },
+                    onClick = {
+                        context.startActivity(
+                            Intent(
+                                Settings.ACTION_APP_LOCALE_SETTINGS,
+                                Uri.fromParts("package", context.packageName, null),
+                            ),
+                        )
+                    },
+                )
+            }
         }
         PreferenceGroup(heading = stringResource(id = R.string.updater)) {
             if (BuildConfig.APPLICATION_ID.contains("nightly")) {
